@@ -72,7 +72,10 @@ def main():
     args = parser.parse_args()
 
     input_dir = Path(args.input_dir)
-    files = list(input_dir.glob("**/*.txt"))
+    files = []
+    for ext in ["txt", "md", "markdown"]:
+        files.extend(list(input_dir.glob(f"**/*.{ext}")))
+
     print(f"Found {len(files)} text files")
 
     # Process in parallel
